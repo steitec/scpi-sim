@@ -4,7 +4,7 @@
 #   docker build -f web/Dockerfile -t scpi-sim-web .
 #   docker run --rm -p 8080:80 scpi-sim-web
 # pinned by digest; Dependabot (docker, /web) moves it, the build tools are in build-requirements.txt
-FROM python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928 AS build
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS build
 WORKDIR /src
 COPY web/build-requirements.txt ./web/
 RUN pip install --no-cache-dir -r web/build-requirements.txt
