@@ -16,7 +16,7 @@ multiplexer and an oscilloscope — that listen on a raw TCP socket like real LA
 port 5025, and on request over [VXI-11 and HiSLIP](#vxi-11-and-hislip)
 (`TCPIP::host::INSTR`, `hislip0`). Develop and test instrument automation
 without the hardware.
-[Profiles](#profiles) make them answer like fifteen common real models from
+[Profiles](#profiles) make them answer like nineteen common real models from
 Rohde & Schwarz, Keysight, Keithley, Siglent, Rigol and Tektronix, so code written for those
 instruments runs unchanged.
 
@@ -264,19 +264,23 @@ Rohde&Schwarz,HMP4040,3629.6776.04/100001,2.70
 | `rs-nge103b` | Rohde & Schwarz NGE103B | 3 × 32 V / 3 A supply | HMP dialect, `OUTP:SEL?`, `MEAS:POW?` |
 | `keysight-e36312a` | Keysight E36312A | 6 V / 5 A + 2 × 25 V / 1 A supply | channel lists: `VOLT 5,(@1)`, `MEAS:VOLT? (@1:3)`, `APPL P6V,5,1` |
 | `siglent-spd3303x` | Siglent SPD3303X | 2 × 32 V / 3.2 A + fixed 5 V | `CH1:VOLT 5`, `OUTP CH1,ON`, `SYST:STAT?` |
+| `rigol-dp832` | Rigol DP832 | 2 × 30 V / 3 A + 5 V / 3 A supply | `:APPL CH1,5,1`, `:OUTP CH1,ON`, `:MEAS:ALL? CH1`, OVP/OCP that trip |
+| `agilent-e3631a` | Agilent (HP) E3631A | 6 V / 5 A + ±25 V / 1 A supply | `APPL P6V,5,1`, `INST N25V`, `VOLT -12`, `OUTP ON` switches all three |
 | `rs-hmc8012` | Rohde & Schwarz HMC8012 | multimeter | `MEAS? 40`, `FUNC VOLT`, `RANG:UPP` |
 | `keysight-34461a` | Keysight Truevolt 34461A | multimeter | `MEAS`, `CONF`, `CONF?` with resolution, `INIT`/`FETC?` |
+| `agilent-34401a` | HP / Agilent 34401A | multimeter | the classic: `MEAS:VOLT:DC? 10,0.001`, `CONF`, `READ?`, `+0,"No error"` |
 | `keithley-dmm6500` | Keithley DMM6500 (SCPI) | multimeter | `:SENS:FUNC "VOLT"`, `:READ?`, `:TRAC:DATA?` |
 | `siglent-sdm3065x` | Siglent SDM3065X | multimeter | 34401A style, `CONF?` without resolution |
 | `keysight-daq970a` | Keysight DAQ970A + DAQM901A | multiplexer with built-in DMM | `MEAS:VOLT:DC? (@101,102)`, `ROUT:SCAN`, `INIT`/`FETC?` |
 | `keithley-daq6510` | Keithley DAQ6510 + 7700 | multiplexer with built-in DMM | `ROUT:CLOS (@101)` + `READ?`, `ROUT:SCAN:CRE`, `TRAC:DATA?` |
 | `keysight-dsox2024a` | Keysight InfiniiVision DSO-X 2024A | 4-channel oscilloscope | `:WAV:PRE?`, `:WAV:DATA?`, `:DIG`, `:MEAS:VPP?`; 0x01/0xFF = clipped |
+| `keysight-dsox1102g` | Keysight InfiniiVision DSOX1102G | 2-channel oscilloscope | DSO-X 2024A dialect, 1 Mpts raw record |
 | `rigol-ds1054z` | Rigol DS1054Z | 4-channel oscilloscope | `:WAV:MODE RAW`, `:WAV:STAR`/`:STOP`, `#9` blocks, `:MEAS:ITEM? VPP,CHAN1`, `:TRIG:STAT?` |
 | `tektronix-tbs2104b` | Tektronix TBS2104B | 4-channel oscilloscope | `DAT:SOU CH1`, `WFMO?`, `CURV?`, `HEADER ON`, `MEASU:IMM:VAL?`, `ALLEV?` |
 | `rs-rtb2004` | Rohde & Schwarz RTB2004 | 4-channel oscilloscope | `CHAN1:DATA?`, `CHAN1:DATA:HEAD?`, `FORM UINT,8`, `MEAS1:RES?`, `RUNS` |
 | `siglent-sds1104x-e` | Siglent SDS1104X-E | 4-channel oscilloscope | `C1:VDIV 500mV`, `C1:WF? DAT2`, `WFSU`, `C1:PAVA? PKPK`, `SAST?`, `INR?` |
 
-The five scopes share nothing on the wire: a Tektronix does not understand
+The five scope dialects share nothing on the wire: a Tektronix does not understand
 `:WAV:DATA?`, a Siglent answers `C1:VDIV 5.00E-01V`, and each one's data converts to volts
 with the formula from its own manual:
 
