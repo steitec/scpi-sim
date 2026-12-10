@@ -43,3 +43,40 @@ class KeysightDsox2024a(Oscilloscope):
 
     def __init__(self, **kwargs):
         super().__init__(channels=4, **kwargs)
+
+
+class KeysightDsox1102g(Oscilloscope):
+    """Keysight InfiniiVision DSOX1102G oscilloscope.
+
+    Source: Keysight InfiniiVision 1000 X-Series Oscilloscopes Programmer's Guide, version
+    01.20.0000 (2019): Table 1 (models: 2 channels, 2 GSa/s, 1 Mpts), ``*IDN?`` (manufacturer
+    ``KEYSIGHT TECHNOLOGIES``, software revision X.XX.XX), ``:CHANnel<n>:RANGe`` (8 mV to 40 V
+    full scale with a 1:1 probe), ``:WAVeform:POINts`` (up to 1000000 raw points), ``:WAVeform:
+    POINts:MODE`` (62,500-point measurement record) and the 30-entry error queue.
+
+    Simulated: the same command set as ``keysight-dsox2024a`` (every command and measurement
+    of the generic oscilloscope appears in the 1000 X-Series guide), with two channels.
+
+    Assumptions: 2 GSa/s and 1 Mpts are shared by the channels that are on (one channel: full
+    rate and depth); the time base limits of the 2000 X-Series profile; serial number and
+    software revision are plausible values.
+
+    Not simulated: the built-in waveform generator (``:WGEN``), mask and limit tests,
+    segmented memory, serial decode, FFT/MATH, zoom window, peak detect and averaging, ``:SAVE``.
+    """
+
+    profile = "keysight-dsox1102g"
+    description = "Keysight InfiniiVision DSOX1102G, 2 x 70 MHz oscilloscope"
+    options: dict = {"signals": signals_option, "noise": real(low=0), "seed": whole(0)}
+    manufacturer = "KEYSIGHT TECHNOLOGIES"
+    model = "DSOX1102G"
+    serial = "CN57010001"
+    firmware = "01.20.00"
+    ERROR_QUEUE_SIZE = 30
+    MAX_RATE = 2e9
+    MAX_DEPTH = 1_000_000
+    VOLTS_MIN = 1e-3
+    VOLTS_MAX = 5.0
+
+    def __init__(self, **kwargs):
+        super().__init__(channels=2, **kwargs)

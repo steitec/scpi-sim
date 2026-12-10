@@ -24,9 +24,9 @@ def parse_block(raw):
     return data
 
 
-def test_five_scopes():
-    assert set(SCOPES) == {"keysight-dsox2024a", "rigol-ds1054z", "tektronix-tbs2104b", "rs-rtb2004",
-                           "siglent-sds1104x-e"}
+def test_six_scopes():
+    assert set(SCOPES) == {"keysight-dsox2024a", "keysight-dsox1102g", "rigol-ds1054z", "tektronix-tbs2104b",
+                           "rs-rtb2004", "siglent-sds1104x-e"}
 
 
 @pytest.mark.parametrize("command, name", [
@@ -299,6 +299,33 @@ def test_keysight_raw_limit():
 
 def test_keysight_error_queue_is_30_deep():
     assert make("keysight-dsox2024a").ERROR_QUEUE_SIZE == 30
+
+
+# --- Keysight DSOX1102G -------------------------------------------------------------------------
+
+
+def test_keysight_1000x_identity_and_channels():
+    scope = make("keysight-dsox1102g")
+    assert scope.process("*IDN?") == "KEYSIGHT TECHNOLOGIES,DSOX1102G,CN57010001,01.20.00"
+    assert scope.process(":CHAN2:DISP?") == "0"
+    assert scope.process(":CHAN3:DISP?") is None
+    assert scope.process(":SYST:ERR?") == '-114,"Header suffix out of range"'
+
+
+def test_keysight_1000x_guide_flow_and_raw_depth():
+    scope = make("keysight-dsox1102g")
+    scope.process(":CHAN2:DISP OFF;:TIM:SCAL 2e-4;:TRIG:SOUR CHAN1;:TRIG:LEV 0")
+    scope.process(":WAV:POIN:MODE RAW;:WAV:POIN 1000000;:WAV:FORM BYTE;:WAV:SOUR CHAN1")
+    scope.process(":DIG CHAN1")
+    points = int(scope.process(":WAV:POIN?"))
+    assert 100_000 < points <= 1_000_000  # 1 Mpts, more than the 2000 X-Series profile's 100 k
+    fields = scope.process(":WAV:PRE?").split(",")
+    raw = parse_block(scope.process(":WAV:DATA?"))
+    assert len(raw) == points
+    yinc, yorg, yref = float(fields[7]), float(fields[8]), int(fields[9])
+    assert max((b - yref) * yinc + yorg for b in raw) == pytest.approx(1.0, abs=0.04)
+    assert float(scope.process(":MEAS:FREQ? CHAN1")) == pytest.approx(1e3, rel=1e-2)
+    assert make("keysight-dsox1102g").ERROR_QUEUE_SIZE == 30
 
 
 # --- Tektronix TBS2104B -------------------------------------------------------------------------

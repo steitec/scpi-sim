@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## 0.8.0 - 2026-12-10
+
+### Added
+
+- Four profiles, each after the manufacturer's public programming guide:
+  `rigol-dp832` (Rigol DP832 power supply, with OVP/OCP that switch the output off),
+  `agilent-e3631a` (Agilent/HP E3631A, including the -25 V output with negative
+  voltages), `agilent-34401a` (HP/Agilent 34401A multimeter) and `keysight-dsox1102g`
+  (Keysight InfiniiVision DSOX1102G, two channels, 1 Mpts). Nineteen profiles in all.
+
+### Changed
+
+- Browser demo: the page names the nineteen profiles.
+
 ## 0.7.5 - 2026-11-15
 
 ### Changed
