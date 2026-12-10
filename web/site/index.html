@@ -136,8 +136,8 @@
       <p>scpi-sim normally runs on your laptop or in CI and listens on raw TCP sockets like a LAN
         instrument. Your existing scripts connect to it unchanged. It keeps state like the real thing:
         settings, outputs, error queue, relays. A bench file wires supplies, loads and meters together, so
-        measurements follow what the script switched. Fifteen profiles copy the command dialects
-        of real models from Rohde &amp; Schwarz, Keysight, Keithley, Siglent, Rigol and Tektronix.</p>
+        measurements follow what the script switched. Nineteen profiles copy the command dialects
+        of real models from Rohde &amp; Schwarz, Keysight, Agilent, Keithley, Siglent, Rigol and Tektronix.</p>
     </section>
 
     <section class="code">
@@ -175,8 +175,9 @@ volts = [(code - yorigin - yref) * yinc for code in codes]</code></pre>
         <li><strong>pytest plugin</strong>: start a bench per test run with <code>--scpi-bench bench.yaml</code>.</li>
         <li><strong>Docker image</strong>: <code>ghcr.io/steitec/scpi-sim</code> for CI pipelines.</li>
         <li><strong>Instrument profiles</strong>: R&amp;S HMP4040, NGE103B, HMC8012 · Keysight E36312A, 34461A, DAQ970A ·
-          Keithley DMM6500, DAQ6510 · Siglent SPD3303X, SDM3065X. Oscilloscopes: Rigol DS1054Z · Keysight DSO-X 2024A ·
-          Tektronix TBS2104B · R&amp;S RTB2004 · Siglent SDS1104X-E.</li>
+          Agilent E3631A, 34401A · Keithley DMM6500, DAQ6510 · Siglent SPD3303X, SDM3065X · Rigol DP832.
+          Oscilloscopes: Rigol DS1054Z · Keysight DSO-X 2024A, DSOX1102G · Tektronix TBS2104B · R&amp;S RTB2004 ·
+          Siglent SDS1104X-E.</li>
       </ul>
       <p class="links">
         <a href="https://github.com/steitec/scpi-sim">Source on GitHub</a>
